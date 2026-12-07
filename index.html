@@ -219,79 +219,310 @@
 
     // ===== EXAMPLE TERMS (we will add many more later) =====
     const terms = [
-      {
-        id: 1,
-        category: "mechanical",
-        en: {
-          term: "Torque",
-          definition: "A measure of the force that can cause an object to rotate about an axis. It is the rotational equivalent of linear force."
-        },
-        es: {
-          term: "Par (Torque)",
-          definition: "Medida de la fuerza que puede causar que un objeto rote alrededor de un eje. Es el equivalente rotacional de la fuerza lineal."
-        }
-      },
-      {
-        id: 2,
-        category: "mechanical",
-        en: {
-          term: "Stress",
-          definition: "The internal force per unit area within a material that resists external forces applied to it."
-        },
-        es: {
-          term: "Esfuerzo (Stress)",
-          definition: "La fuerza interna por unidad de área dentro de un material que resiste las fuerzas externas aplicadas sobre él."
-        }
-      },
-      {
-        id: 3,
-        category: "electronic",
-        en: {
-          term: "Resistor",
-          definition: "A passive two-terminal electrical component that implements electrical resistance as a circuit element."
-        },
-        es: {
-          term: "Resistencia (Resistor)",
-          definition: "Componente eléctrico pasivo de dos terminales que implementa resistencia eléctrica como elemento de un circuito."
-        }
-      },
-      {
-        id: 4,
-        category: "electronic",
-        en: {
-          term: "Capacitor",
-          definition: "A device that stores electrical energy in an electric field. It is a passive electronic component with two terminals."
-        },
-        es: {
-          term: "Condensador (Capacitor)",
-          definition: "Dispositivo que almacena energía eléctrica en un campo eléctrico. Es un componente electrónico pasivo con dos terminales."
-        }
-      },
-      {
-        id: 5,
-        category: "mechanical",
-        en: {
-          term: "Bearing",
-          definition: "A machine element that constrains relative motion to only the desired motion and reduces friction between moving parts."
-        },
-        es: {
-          term: "Rodamiento (Bearing)",
-          definition: "Elemento de máquina que restringe el movimiento relativo solo al movimiento deseado y reduce la fricción entre partes móviles."
-        }
-      },
-      {
-        id: 6,
-        category: "electronic",
-        en: {
-          term: "Diode",
-          definition: "A semiconductor device that allows current to flow in one direction only. It has low resistance in one direction and high resistance in the other."
-        },
-        es: {
-          term: "Diodo",
-          definition: "Dispositivo semiconductor que permite el flujo de corriente en una sola dirección. Tiene baja resistencia en una dirección y alta en la otra."
-        }
-      }
-    ];
+  // ===== MECHANICAL =====
+  {
+    id: 1,
+    category: "mechanical",
+    en: { term: "Torque", definition: "A measure of the force that can cause an object to rotate about an axis. It is the rotational equivalent of linear force." },
+    es: { term: "Par (Torque)", definition: "Medida de la fuerza que puede causar que un objeto rote alrededor de un eje. Es el equivalente rotacional de la fuerza lineal." }
+  },
+  {
+    id: 2,
+    category: "mechanical",
+    en: { term: "Stress", definition: "The internal force per unit area within a material that resists external forces applied to it." },
+    es: { term: "Esfuerzo (Stress)", definition: "La fuerza interna por unidad de área dentro de un material que resiste las fuerzas externas aplicadas sobre él." }
+  },
+  {
+    id: 3,
+    category: "mechanical",
+    en: { term: "Bearing", definition: "A machine element that constrains relative motion to only the desired motion and reduces friction between moving parts." },
+    es: { term: "Rodamiento (Bearing)", definition: "Elemento de máquina que restringe el movimiento relativo solo al movimiento deseado y reduce la fricción entre partes móviles." }
+  },
+  {
+    id: 4,
+    category: "mechanical",
+    en: { term: "Strain", definition: "The deformation or displacement of material that results from an applied stress. It is a dimensionless measure of deformation." },
+    es: { term: "Deformación (Strain)", definition: "La deformación o desplazamiento de un material que resulta de un esfuerzo aplicado. Es una medida adimensional de la deformación." }
+  },
+  {
+    id: 5,
+    category: "mechanical",
+    en: { term: "Young's Modulus", definition: "A measure of the stiffness of a solid material. It defines the relationship between stress and strain in the linear elastic region." },
+    es: { term: "Módulo de Young", definition: "Medida de la rigidez de un material sólido. Define la relación entre esfuerzo y deformación en la región elástica lineal." }
+  },
+  {
+    id: 6,
+    category: "mechanical",
+    en: { term: "Shear Force", definition: "A force that acts parallel to a surface or cross-section of a structural element, tending to cause sliding failure." },
+    es: { term: "Fuerza Cortante", definition: "Fuerza que actúa paralela a una superficie o sección transversal de un elemento estructural, tendiendo a causar falla por deslizamiento." }
+  },
+  {
+    id: 7,
+    category: "mechanical",
+    en: { term: "Bending Moment", definition: "The reaction induced in a structural element when an external force or moment is applied, causing the element to bend." },
+    es: { term: "Momento Flector", definition: "La reacción inducida en un elemento estructural cuando se aplica una fuerza o momento externo, causando que el elemento se doble." }
+  },
+  {
+    id: 8,
+    category: "mechanical",
+    en: { term: "Fatigue", definition: "The weakening of a material caused by repeatedly applied loads. It is the progressive and localized structural damage." },
+    es: { term: "Fatiga", definition: "El debilitamiento de un material causado por cargas aplicadas repetidamente. Es el daño estructural progresivo y localizado." }
+  },
+  {
+    id: 9,
+    category: "mechanical",
+    en: { term: "Hardness", definition: "A measure of a material's resistance to localized plastic deformation such as indentation or scratching." },
+    es: { term: "Dureza", definition: "Medida de la resistencia de un material a la deformación plástica localizada, como la indentación o el rayado." }
+  },
+  {
+    id: 10,
+    category: "mechanical",
+    en: { term: "Elasticity", definition: "The ability of a material to return to its original shape after the removal of a load that caused deformation." },
+    es: { term: "Elasticidad", definition: "La capacidad de un material de volver a su forma original después de la eliminación de una carga que causó deformación." }
+  },
+  {
+    id: 11,
+    category: "mechanical",
+    en: { term: "Plasticity", definition: "The ability of a material to undergo permanent deformation without breaking when subjected to stress beyond the elastic limit." },
+    es: { term: "Plasticidad", definition: "La capacidad de un material de sufrir deformación permanente sin romperse cuando se somete a un esfuerzo más allá del límite elástico." }
+  },
+  {
+    id: 12,
+    category: "mechanical",
+    en: { term: "Gear", definition: "A rotating machine part having cut teeth which mesh with another toothed part to transmit torque and motion." },
+    es: { term: "Engranaje", definition: "Pieza de máquina rotativa con dientes cortados que se engranan con otra pieza dentada para transmitir par y movimiento." }
+  },
+  {
+    id: 13,
+    category: "mechanical",
+    en: { term: "Shaft", definition: "A rotating machine element, usually circular in cross-section, used to transmit power from one part to another." },
+    es: { term: "Eje", definition: "Elemento de máquina rotativo, generalmente de sección circular, usado para transmitir potencia de una parte a otra." }
+  },
+  {
+    id: 14,
+    category: "mechanical",
+    en: { term: "Coupling", definition: "A device used to connect two shafts together at their ends for the purpose of transmitting power." },
+    es: { term: "Acoplamiento", definition: "Dispositivo usado para conectar dos ejes por sus extremos con el propósito de transmitir potencia." }
+  },
+  {
+    id: 15,
+    category: "mechanical",
+    en: { term: "Flywheel", definition: "A mechanical device specifically designed to store rotational energy (kinetic energy)." },
+    es: { term: "Volante de Inercia", definition: "Dispositivo mecánico diseñado específicamente para almacenar energía rotacional (energía cinética)." }
+  },
+  {
+    id: 16,
+    category: "mechanical",
+    en: { term: "Cam", definition: "A rotating or sliding piece in a mechanical linkage used to transform rotary motion into linear motion or vice versa." },
+    es: { term: "Leva", definition: "Pieza rotativa o deslizante en un mecanismo usada para transformar movimiento rotativo en lineal o viceversa." }
+  },
+  {
+    id: 17,
+    category: "mechanical",
+    en: { term: "Piston", definition: "A sliding component that is contained by a cylinder and is made gas-tight by piston rings. It is used in engines and pumps." },
+    es: { term: "Pistón", definition: "Componente deslizante contenido por un cilindro y sellado por anillos de pistón. Se usa en motores y bombas." }
+  },
+  {
+    id: 18,
+    category: "mechanical",
+    en: { term: "Crankshaft", definition: "A mechanical part capable of converting reciprocating motion into rotary motion or vice versa." },
+    es: { term: "Cigüeñal", definition: "Pieza mecánica capaz de convertir movimiento alternativo en movimiento rotativo o viceversa." }
+  },
+  {
+    id: 19,
+    category: "mechanical",
+    en: { term: "Viscosity", definition: "A measure of a fluid's resistance to flow. It describes the internal friction of a moving fluid." },
+    es: { term: "Viscosidad", definition: "Medida de la resistencia de un fluido al flujo. Describe la fricción interna de un fluido en movimiento." }
+  },
+  {
+    id: 20,
+    category: "mechanical",
+    en: { term: "Reynolds Number", definition: "A dimensionless number used to predict flow patterns in different fluid flow situations (laminar or turbulent)." },
+    es: { term: "Número de Reynolds", definition: "Número adimensional usado para predecir patrones de flujo en diferentes situaciones de flujo de fluidos (laminar o turbulento)." }
+  },
+  {
+    id: 21,
+    category: "mechanical",
+    en: { term: "Bernoulli's Principle", definition: "States that an increase in the speed of a fluid occurs simultaneously with a decrease in pressure or potential energy." },
+    es: { term: "Principio de Bernoulli", definition: "Establece que un aumento en la velocidad de un fluido ocurre simultáneamente con una disminución de la presión o energía potencial." }
+  },
+  {
+    id: 22,
+    category: "mechanical",
+    en: { term: "Heat Treatment", definition: "A group of industrial and metalworking processes used to alter the physical and sometimes chemical properties of a material." },
+    es: { term: "Tratamiento Térmico", definition: "Grupo de procesos industriales y de metalurgia usados para alterar las propiedades físicas y a veces químicas de un material." }
+  },
+  {
+    id: 23,
+    category: "mechanical",
+    en: { term: "Annealing", definition: "A heat treatment process that alters the microstructure of a material to increase ductility and reduce hardness." },
+    es: { term: "Recocido", definition: "Proceso de tratamiento térmico que altera la microestructura de un material para aumentar la ductilidad y reducir la dureza." }
+  },
+  {
+    id: 24,
+    category: "mechanical",
+    en: { term: "Quenching", definition: "The rapid cooling of a workpiece to obtain certain material properties, typically hardness." },
+    es: { term: "Temple (Quenching)", definition: "El enfriamiento rápido de una pieza de trabajo para obtener ciertas propiedades del material, típicamente dureza." }
+  },
+  {
+    id: 25,
+    category: "mechanical",
+    en: { term: "Factor of Safety", definition: "A design factor that provides a margin against failure. It is the ratio of the maximum load a structure can support to the actual load." },
+    es: { term: "Factor de Seguridad", definition: "Factor de diseño que proporciona un margen contra la falla. Es la relación entre la carga máxima que una estructura puede soportar y la carga real." }
+  },
+
+  // ===== ELECTRONIC =====
+  {
+    id: 26,
+    category: "electronic",
+    en: { term: "Resistor", definition: "A passive two-terminal electrical component that implements electrical resistance as a circuit element." },
+    es: { term: "Resistencia (Resistor)", definition: "Componente eléctrico pasivo de dos terminales que implementa resistencia eléctrica como elemento de un circuito." }
+  },
+  {
+    id: 27,
+    category: "electronic",
+    en: { term: "Capacitor", definition: "A device that stores electrical energy in an electric field. It is a passive electronic component with two terminals." },
+    es: { term: "Condensador (Capacitor)", definition: "Dispositivo que almacena energía eléctrica en un campo eléctrico. Es un componente electrónico pasivo con dos terminales." }
+  },
+  {
+    id: 28,
+    category: "electronic",
+    en: { term: "Diode", definition: "A semiconductor device that allows current to flow in one direction only. It has low resistance in one direction and high resistance in the other." },
+    es: { term: "Diodo", definition: "Dispositivo semiconductor que permite el flujo de corriente en una sola dirección. Tiene baja resistencia en una dirección y alta en la otra." }
+  },
+  {
+    id: 29,
+    category: "electronic",
+    en: { term: "Transistor", definition: "A semiconductor device used to amplify or switch electronic signals and electrical power. It is a fundamental building block of modern electronics." },
+    es: { term: "Transistor", definition: "Dispositivo semiconductor usado para amplificar o conmutar señales electrónicas y potencia eléctrica. Es un bloque fundamental de la electrónica moderna." }
+  },
+  {
+    id: 30,
+    category: "electronic",
+    en: { term: "Inductor", definition: "A passive two-terminal electrical component that stores energy in a magnetic field when electric current flows through it." },
+    es: { term: "Inductor (Bobina)", definition: "Componente eléctrico pasivo de dos terminales que almacena energía en un campo magnético cuando fluye corriente eléctrica a través de él." }
+  },
+  {
+    id: 31,
+    category: "electronic",
+    en: { term: "Ohm's Law", definition: "States that the current through a conductor between two points is directly proportional to the voltage across the two points." },
+    es: { term: "Ley de Ohm", definition: "Establece que la corriente a través de un conductor entre dos puntos es directamente proporcional al voltaje entre esos dos puntos." }
+  },
+  {
+    id: 32,
+    category: "electronic",
+    en: { term: "Kirchhoff's Current Law", definition: "States that the total current entering a junction or node is equal to the total current leaving the same junction." },
+    es: { term: "Ley de Corrientes de Kirchhoff", definition: "Establece que la corriente total que entra a una unión o nodo es igual a la corriente total que sale del mismo nodo." }
+  },
+  {
+    id: 33,
+    category: "electronic",
+    en: { term: "Kirchhoff's Voltage Law", definition: "States that the sum of all voltages around any closed loop in a circuit must equal zero." },
+    es: { term: "Ley de Voltajes de Kirchhoff", definition: "Establece que la suma de todos los voltajes alrededor de cualquier lazo cerrado en un circuito debe ser igual a cero." }
+  },
+  {
+    id: 34,
+    category: "electronic",
+    en: { term: "Impedance", definition: "The measure of the opposition that a circuit presents to a current when a voltage is applied. It extends the concept of resistance to AC circuits." },
+    es: { term: "Impedancia", definition: "Medida de la oposición que un circuito presenta a una corriente cuando se aplica un voltaje. Extiende el concepto de resistencia a circuitos de CA." }
+  },
+  {
+    id: 35,
+    category: "electronic",
+    en: { term: "Reactance", definition: "The opposition of a circuit element to a change in current or voltage, due to that element's inductance or capacitance." },
+    es: { term: "Reactancia", definition: "La oposición de un elemento de circuito a un cambio en corriente o voltaje, debido a la inductancia o capacitancia de ese elemento." }
+  },
+  {
+    id: 36,
+    category: "electronic",
+    en: { term: "Operational Amplifier (Op-Amp)", definition: "A high-gain electronic voltage amplifier with a differential input and, usually, a single-ended output." },
+    es: { term: "Amplificador Operacional (Op-Amp)", definition: "Amplificador de voltaje electrónico de alta ganancia con entrada diferencial y, generalmente, salida de un solo extremo." }
+  },
+  {
+    id: 37,
+    category: "electronic",
+    en: { term: "Logic Gate", definition: "An idealized or physical device implementing a Boolean function. It performs a logical operation on one or more binary inputs." },
+    es: { term: "Puerta Lógica", definition: "Dispositivo idealizado o físico que implementa una función booleana. Realiza una operación lógica sobre una o más entradas binarias." }
+  },
+  {
+    id: 38,
+    category: "electronic",
+    en: { term: "Microcontroller", definition: "A small computer on a single integrated circuit containing a processor core, memory, and programmable input/output peripherals." },
+    es: { term: "Microcontrolador", definition: "Pequeña computadora en un solo circuito integrado que contiene un núcleo de procesador, memoria y periféricos de entrada/salida programables." }
+  },
+  {
+    id: 39,
+    category: "electronic",
+    en: { term: "PCB (Printed Circuit Board)", definition: "A board that mechanically supports and electrically connects electronic components using conductive tracks." },
+    es: { term: "PCB (Placa de Circuito Impreso)", definition: "Placa que soporta mecánicamente y conecta eléctricamente componentes electrónicos usando pistas conductoras." }
+  },
+  {
+    id: 40,
+    category: "electronic",
+    en: { term: "PWM (Pulse Width Modulation)", definition: "A method of reducing the average power delivered by an electrical signal by effectively chopping it up into discrete parts." },
+    es: { term: "PWM (Modulación por Ancho de Pulso)", definition: "Método de reducir la potencia media entregada por una señal eléctrica dividiéndola efectivamente en partes discretas." }
+  },
+  {
+    id: 41,
+    category: "electronic",
+    en: { term: "ADC (Analog-to-Digital Converter)", definition: "A system that converts an analog signal into a digital signal by sampling and quantization." },
+    es: { term: "ADC (Convertidor Analógico-Digital)", definition: "Sistema que convierte una señal analógica en una señal digital mediante muestreo y cuantización." }
+  },
+  {
+    id: 42,
+    category: "electronic",
+    en: { term: "DAC (Digital-to-Analog Converter)", definition: "A system that converts a digital signal into an analog signal." },
+    es: { term: "DAC (Convertidor Digital-Analógico)", definition: "Sistema que convierte una señal digital en una señal analógica." }
+  },
+  {
+    id: 43,
+    category: "electronic",
+    en: { term: "Oscillator", definition: "An electronic circuit that produces a periodic, oscillating electronic signal, often a sine wave or square wave." },
+    es: { term: "Oscilador", definition: "Circuito electrónico que produce una señal electrónica periódica y oscilante, a menudo una onda senoidal o cuadrada." }
+  },
+  {
+    id: 44,
+    category: "electronic",
+    en: { term: "Filter (Electronic)", definition: "A circuit that removes unwanted frequency components from a signal or enhances wanted ones." },
+    es: { term: "Filtro (Electrónico)", definition: "Circuito que elimina componentes de frecuencia no deseados de una señal o realza los deseados." }
+  },
+  {
+    id: 45,
+    category: "electronic",
+    en: { term: "Zener Diode", definition: "A special type of diode designed to reliably allow current to flow backwards when a certain reverse voltage is reached." },
+    es: { term: "Diodo Zener", definition: "Tipo especial de diodo diseñado para permitir de forma fiable el flujo de corriente en sentido inverso cuando se alcanza un cierto voltaje inverso." }
+  },
+  {
+    id: 46,
+    category: "electronic",
+    en: { term: "MOSFET", definition: "A type of field-effect transistor widely used for switching and amplifying electronic signals. It is voltage-controlled." },
+    es: { term: "MOSFET", definition: "Tipo de transistor de efecto de campo ampliamente usado para conmutar y amplificar señales electrónicas. Es controlado por voltaje." }
+  },
+  {
+    id: 47,
+    category: "electronic",
+    en: { term: "Relay", definition: "An electrically operated switch. It uses an electromagnet to mechanically operate a switching mechanism." },
+    es: { term: "Relé", definition: "Interruptor operado eléctricamente. Usa un electroimán para operar mecánicamente un mecanismo de conmutación." }
+  },
+  {
+    id: 48,
+    category: "electronic",
+    en: { term: "Transformer", definition: "A passive electrical device that transfers electrical energy from one circuit to another through electromagnetic induction." },
+    es: { term: "Transformador", definition: "Dispositivo eléctrico pasivo que transfiere energía eléctrica de un circuito a otro mediante inducción electromagnética." }
+  },
+  {
+    id: 49,
+    category: "electronic",
+    en: { term: "Frequency", definition: "The number of occurrences of a repeating event per unit of time. In electronics it is measured in Hertz (Hz)." },
+    es: { term: "Frecuencia", definition: "El número de ocurrencias de un evento repetitivo por unidad de tiempo. En electrónica se mide en Hertz (Hz)." }
+  },
+  {
+    id: 50,
+    category: "electronic",
+    en: { term: "Ground (Electrical)", definition: "The reference point in an electrical circuit from which voltages are measured, or a common return path for current." },
+    es: { term: "Tierra (Eléctrica)", definition: "El punto de referencia en un circuito eléctrico desde el cual se miden los voltajes, o un camino de retorno común para la corriente." }
+  }
+];
 
     // ===== FUNCTIONS =====
     function setLanguage(lang) {

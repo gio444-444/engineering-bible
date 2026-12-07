@@ -11,14 +11,9 @@
       --text: #e2e8f0;
       --accent: #38bdf8;
       --border: #334155;
-      --danger: #f87171;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -38,16 +33,8 @@
       border-bottom: 1px solid var(--border);
     }
 
-    h1 {
-      font-size: 1.7rem;
-      color: var(--accent);
-      margin-bottom: 4px;
-    }
-
-    .subtitle {
-      color: #94a3b8;
-      font-size: 0.95rem;
-    }
+    h1 { font-size: 1.7rem; color: var(--accent); margin-bottom: 4px; }
+    .subtitle { color: #94a3b8; font-size: 0.95rem; }
 
     .controls {
       display: flex;
@@ -77,10 +64,7 @@
       font-size: 0.95rem;
     }
 
-    .lang-switch {
-      display: flex;
-      gap: 6px;
-    }
+    .lang-switch { display: flex; gap: 6px; }
 
     .lang-btn {
       padding: 8px 14px;
@@ -98,11 +82,7 @@
       font-weight: 600;
     }
 
-    .stats {
-      font-size: 0.9rem;
-      color: #94a3b8;
-      margin-bottom: 14px;
-    }
+    .stats { font-size: 0.9rem; color: #94a3b8; margin-bottom: 14px; }
 
     .term-card {
       background: var(--card);
@@ -145,31 +125,28 @@
       overflow: hidden;
     }
 
-    /* ===== DETAIL MODAL ===== */
+    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0,0,0,0.78);
       display: none;
       align-items: flex-end;
       justify-content: center;
       z-index: 1000;
-      padding: 0;
     }
 
-    .modal-overlay.active {
-      display: flex;
-    }
+    .modal-overlay.active { display: flex; }
 
     .modal {
       background: var(--card);
       width: 100%;
       max-width: 600px;
-      max-height: 90vh;
+      max-height: 92vh;
       border-radius: 20px 20px 0 0;
       padding: 24px 20px 40px;
       overflow-y: auto;
-      animation: slideUp 0.3s ease;
+      animation: slideUp 0.28s ease;
     }
 
     @keyframes slideUp {
@@ -181,12 +158,12 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
       gap: 12px;
     }
 
     .modal-title {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--accent);
       flex: 1;
@@ -199,7 +176,7 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -214,27 +191,35 @@
       color: #94a3b8;
       padding: 4px 10px;
       border-radius: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .modal-definition {
       font-size: 1.05rem;
-      line-height: 1.6;
-      margin-bottom: 24px;
+      line-height: 1.65;
+      margin-bottom: 22px;
     }
 
-    .diagram-placeholder {
+    .diagram-box {
       background: #0f172a;
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      height: 180px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
+      min-height: 180px;
+    }
+
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .diagram-placeholder {
       color: #64748b;
       font-size: 0.95rem;
       text-align: center;
-      padding: 20px;
     }
 
     .no-results {
@@ -262,28 +247,23 @@
 
   <div class="controls">
     <input type="search" id="search" placeholder="Search terms..." />
-    
     <select id="category">
       <option value="all">All categories</option>
       <option value="mechanical">Mechanical</option>
       <option value="electronic">Electronic</option>
     </select>
-
     <div class="lang-switch">
       <button class="lang-btn active" data-lang="en">EN</button>
       <button class="lang-btn" data-lang="es">ES</button>
     </div>
   </div>
 
-  <div class="stats" id="stats">Loading terms...</div>
-
+  <div class="stats" id="stats">Loading...</div>
   <div id="results"></div>
 
-  <footer>
-    The Engineering Bible — Free engineering dictionary
-  </footer>
+  <footer>The Engineering Bible — Free engineering dictionary</footer>
 
-  <!-- DETAIL MODAL -->
+  <!-- Modal -->
   <div class="modal-overlay" id="modal">
     <div class="modal">
       <div class="modal-header">
@@ -292,14 +272,11 @@
       </div>
       <div class="modal-category" id="modal-category"></div>
       <div class="modal-definition" id="modal-definition"></div>
-      <div class="diagram-placeholder" id="modal-diagram">
-        Diagram / Scheme coming soon
-      </div>
+      <div class="diagram-box" id="modal-diagram"></div>
     </div>
   </div>
 
   <script>
-    // ===== LANGUAGE =====
     let currentLang = "en";
 
     const translations = {
@@ -311,7 +288,7 @@
         electronic: "Electronic",
         noResults: "No terms found",
         showing: "Showing",
-        diagram: "Diagram / Scheme coming soon"
+        diagramSoon: "Diagram coming soon"
       },
       es: {
         subtitle: "Términos de Mecánica y Electrónica",
@@ -321,334 +298,148 @@
         electronic: "Electrónica",
         noResults: "No se encontraron términos",
         showing: "Mostrando",
-        diagram: "Diagrama / Esquema próximamente"
+        diagramSoon: "Diagrama próximamente"
       }
     };
 
-    // ===== TERMS =====
+    // ===================== TERMS + DIAGRAMS =====================
     const terms = [
-      // ===== MECHANICAL =====
+      // MECHANICAL with diagrams
       {
-        id: 1,
-        category: "mechanical",
+        id: 1, category: "mechanical",
         en: { term: "Torque", definition: "A measure of the force that can cause an object to rotate about an axis. It is the rotational equivalent of linear force." },
-        es: { term: "Par (Torque)", definition: "Medida de la fuerza que puede causar que un objeto rote alrededor de un eje. Es el equivalente rotacional de la fuerza lineal." }
+        es: { term: "Par (Torque)", definition: "Medida de la fuerza que puede causar que un objeto rote alrededor de un eje. Es el equivalente rotacional de la fuerza lineal." },
+        diagram: `<svg viewBox="0 0 200 140" width="200"><circle cx="100" cy="70" r="40" fill="none" stroke="#38bdf8" stroke-width="6"/><line x1="100" y1="70" x2="160" y2="40" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/><polygon points="160,40 145,48 152,55" fill="#38bdf8"/><text x="100" y="125" text-anchor="middle" fill="#94a3b8" font-size="13">Torque (τ)</text></svg>`
       },
       {
-        id: 2,
-        category: "mechanical",
-        en: { term: "Stress", definition: "The internal force per unit area within a material that resists external forces applied to it." },
-        es: { term: "Esfuerzo (Stress)", definition: "La fuerza interna por unidad de área dentro de un material que resiste las fuerzas externas aplicadas sobre él." }
-      },
-      {
-        id: 3,
-        category: "mechanical",
+        id: 3, category: "mechanical",
         en: { term: "Bearing", definition: "A machine element that constrains relative motion to only the desired motion and reduces friction between moving parts." },
-        es: { term: "Rodamiento (Bearing)", definition: "Elemento de máquina que restringe el movimiento relativo solo al movimiento deseado y reduce la fricción entre partes móviles." }
+        es: { term: "Rodamiento (Bearing)", definition: "Elemento de máquina que restringe el movimiento relativo solo al movimiento deseado y reduce la fricción entre partes móviles." },
+        diagram: `<svg viewBox="0 0 200 120" width="200"><circle cx="100" cy="60" r="45" fill="none" stroke="#38bdf8" stroke-width="8"/><circle cx="100" cy="60" r="22" fill="none" stroke="#38bdf8" stroke-width="6"/><circle cx="100" cy="30" r="7" fill="#38bdf8"/><circle cx="100" cy="90" r="7" fill="#38bdf8"/><circle cx="70" cy="60" r="7" fill="#38bdf8"/><circle cx="130" cy="60" r="7" fill="#38bdf8"/></svg>`
       },
       {
-        id: 4,
-        category: "mechanical",
-        en: { term: "Strain", definition: "The deformation or displacement of material that results from an applied stress. It is a dimensionless measure of deformation." },
-        es: { term: "Deformación (Strain)", definition: "La deformación o desplazamiento de un material que resulta de un esfuerzo aplicado. Es una medida adimensional de la deformación." }
-      },
-      {
-        id: 5,
-        category: "mechanical",
-        en: { term: "Young's Modulus", definition: "A measure of the stiffness of a solid material. It defines the relationship between stress and strain in the linear elastic region." },
-        es: { term: "Módulo de Young", definition: "Medida de la rigidez de un material sólido. Define la relación entre esfuerzo y deformación en la región elástica lineal." }
-      },
-      {
-        id: 6,
-        category: "mechanical",
-        en: { term: "Shear Force", definition: "A force that acts parallel to a surface or cross-section of a structural element, tending to cause sliding failure." },
-        es: { term: "Fuerza Cortante", definition: "Fuerza que actúa paralela a una superficie o sección transversal de un elemento estructural, tendiendo a causar falla por deslizamiento." }
-      },
-      {
-        id: 7,
-        category: "mechanical",
-        en: { term: "Bending Moment", definition: "The reaction induced in a structural element when an external force or moment is applied, causing the element to bend." },
-        es: { term: "Momento Flector", definition: "La reacción inducida en un elemento estructural cuando se aplica una fuerza o momento externo, causando que el elemento se doble." }
-      },
-      {
-        id: 8,
-        category: "mechanical",
-        en: { term: "Fatigue", definition: "The weakening of a material caused by repeatedly applied loads. It is the progressive and localized structural damage." },
-        es: { term: "Fatiga", definition: "El debilitamiento de un material causado por cargas aplicadas repetidamente. Es el daño estructural progresivo y localizado." }
-      },
-      {
-        id: 9,
-        category: "mechanical",
-        en: { term: "Hardness", definition: "A measure of a material's resistance to localized plastic deformation such as indentation or scratching." },
-        es: { term: "Dureza", definition: "Medida de la resistencia de un material a la deformación plástica localizada, como la indentación o el rayado." }
-      },
-      {
-        id: 10,
-        category: "mechanical",
-        en: { term: "Elasticity", definition: "The ability of a material to return to its original shape after the removal of a load that caused deformation." },
-        es: { term: "Elasticidad", definition: "La capacidad de un material de volver a su forma original después de la eliminación de una carga que causó deformación." }
-      },
-      {
-        id: 11,
-        category: "mechanical",
-        en: { term: "Plasticity", definition: "The ability of a material to undergo permanent deformation without breaking when subjected to stress beyond the elastic limit." },
-        es: { term: "Plasticidad", definition: "La capacidad de un material de sufrir deformación permanente sin romperse cuando se somete a un esfuerzo más allá del límite elástico." }
-      },
-      {
-        id: 12,
-        category: "mechanical",
+        id: 12, category: "mechanical",
         en: { term: "Gear", definition: "A rotating machine part having cut teeth which mesh with another toothed part to transmit torque and motion." },
-        es: { term: "Engranaje", definition: "Pieza de máquina rotativa con dientes cortados que se engranan con otra pieza dentada para transmitir par y movimiento." }
+        es: { term: "Engranaje", definition: "Pieza de máquina rotativa con dientes cortados que se engranan con otra pieza dentada para transmitir par y movimiento." },
+        diagram: `<svg viewBox="0 0 200 140" width="200"><circle cx="100" cy="70" r="35" fill="none" stroke="#38bdf8" stroke-width="8"/><circle cx="100" cy="70" r="12" fill="#38bdf8"/><rect x="95" y="20" width="10" height="18" rx="2" fill="#38bdf8"/><rect x="95" y="102" width="10" height="18" rx="2" fill="#38bdf8"/><rect x="28" y="65" width="18" height="10" rx="2" fill="#38bdf8"/><rect x="154" y="65" width="18" height="10" rx="2" fill="#38bdf8"/><rect x="45" y="35" width="14" height="10" rx="2" fill="#38bdf8" transform="rotate(-45 52 40)"/><rect x="141" y="35" width="14" height="10" rx="2" fill="#38bdf8" transform="rotate(45 148 40)"/></svg>`
       },
       {
-        id: 13,
-        category: "mechanical",
+        id: 13, category: "mechanical",
         en: { term: "Shaft", definition: "A rotating machine element, usually circular in cross-section, used to transmit power from one part to another." },
-        es: { term: "Eje", definition: "Elemento de máquina rotativo, generalmente de sección circular, usado para transmitir potencia de una parte a otra." }
+        es: { term: "Eje", definition: "Elemento de máquina rotativo, generalmente de sección circular, usado para transmitir potencia de una parte a otra." },
+        diagram: `<svg viewBox="0 0 220 80" width="220"><rect x="20" y="30" width="180" height="20" rx="10" fill="#38bdf8"/><circle cx="30" cy="40" r="14" fill="none" stroke="#38bdf8" stroke-width="5"/><circle cx="190" cy="40" r="14" fill="none" stroke="#38bdf8" stroke-width="5"/></svg>`
       },
       {
-        id: 14,
-        category: "mechanical",
-        en: { term: "Coupling", definition: "A device used to connect two shafts together at their ends for the purpose of transmitting power." },
-        es: { term: "Acoplamiento", definition: "Dispositivo usado para conectar dos ejes por sus extremos con el propósito de transmitir potencia." }
-      },
-      {
-        id: 15,
-        category: "mechanical",
-        en: { term: "Flywheel", definition: "A mechanical device specifically designed to store rotational energy (kinetic energy)." },
-        es: { term: "Volante de Inercia", definition: "Dispositivo mecánico diseñado específicamente para almacenar energía rotacional (energía cinética)." }
-      },
-      {
-        id: 16,
-        category: "mechanical",
-        en: { term: "Cam", definition: "A rotating or sliding piece in a mechanical linkage used to transform rotary motion into linear motion or vice versa." },
-        es: { term: "Leva", definition: "Pieza rotativa o deslizante en un mecanismo usada para transformar movimiento rotativo en lineal o viceversa." }
-      },
-      {
-        id: 17,
-        category: "mechanical",
+        id: 17, category: "mechanical",
         en: { term: "Piston", definition: "A sliding component that is contained by a cylinder and is made gas-tight by piston rings. It is used in engines and pumps." },
-        es: { term: "Pistón", definition: "Componente deslizante contenido por un cilindro y sellado por anillos de pistón. Se usa en motores y bombas." }
+        es: { term: "Pistón", definition: "Componente deslizante contenido por un cilindro y sellado por anillos de pistón. Se usa en motores y bombas." },
+        diagram: `<svg viewBox="0 0 120 180" width="120"><rect x="30" y="10" width="60" height="140" rx="4" fill="none" stroke="#38bdf8" stroke-width="5"/><rect x="35" y="50" width="50" height="45" rx="3" fill="#38bdf8"/><line x1="60" y1="95" x2="60" y2="160" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/></svg>`
       },
       {
-        id: 18,
-        category: "mechanical",
+        id: 18, category: "mechanical",
         en: { term: "Crankshaft", definition: "A mechanical part capable of converting reciprocating motion into rotary motion or vice versa." },
-        es: { term: "Cigüeñal", definition: "Pieza mecánica capaz de convertir movimiento alternativo en movimiento rotativo o viceversa." }
-      },
-      {
-        id: 19,
-        category: "mechanical",
-        en: { term: "Viscosity", definition: "A measure of a fluid's resistance to flow. It describes the internal friction of a moving fluid." },
-        es: { term: "Viscosidad", definition: "Medida de la resistencia de un fluido al flujo. Describe la fricción interna de un fluido en movimiento." }
-      },
-      {
-        id: 20,
-        category: "mechanical",
-        en: { term: "Reynolds Number", definition: "A dimensionless number used to predict flow patterns in different fluid flow situations (laminar or turbulent)." },
-        es: { term: "Número de Reynolds", definition: "Número adimensional usado para predecir patrones de flujo en diferentes situaciones de flujo de fluidos (laminar o turbulento)." }
-      },
-      {
-        id: 21,
-        category: "mechanical",
-        en: { term: "Bernoulli's Principle", definition: "States that an increase in the speed of a fluid occurs simultaneously with a decrease in pressure or potential energy." },
-        es: { term: "Principio de Bernoulli", definition: "Establece que un aumento en la velocidad de un fluido ocurre simultáneamente con una disminución de la presión o energía potencial." }
-      },
-      {
-        id: 22,
-        category: "mechanical",
-        en: { term: "Heat Treatment", definition: "A group of industrial and metalworking processes used to alter the physical and sometimes chemical properties of a material." },
-        es: { term: "Tratamiento Térmico", definition: "Grupo de procesos industriales y de metalurgia usados para alterar las propiedades físicas y a veces químicas de un material." }
-      },
-      {
-        id: 23,
-        category: "mechanical",
-        en: { term: "Annealing", definition: "A heat treatment process that alters the microstructure of a material to increase ductility and reduce hardness." },
-        es: { term: "Recocido", definition: "Proceso de tratamiento térmico que altera la microestructura de un material para aumentar la ductilidad y reducir la dureza." }
-      },
-      {
-        id: 24,
-        category: "mechanical",
-        en: { term: "Quenching", definition: "The rapid cooling of a workpiece to obtain certain material properties, typically hardness." },
-        es: { term: "Temple (Quenching)", definition: "El enfriamiento rápido de una pieza de trabajo para obtener ciertas propiedades del material, típicamente dureza." }
-      },
-      {
-        id: 25,
-        category: "mechanical",
-        en: { term: "Factor of Safety", definition: "A design factor that provides a margin against failure. It is the ratio of the maximum load a structure can support to the actual load." },
-        es: { term: "Factor de Seguridad", definition: "Factor de diseño que proporciona un margen contra la falla. Es la relación entre la carga máxima que una estructura puede soportar y la carga real." }
+        es: { term: "Cigüeñal", definition: "Pieza mecánica capaz de convertir movimiento alternativo en movimiento rotativo o viceversa." },
+        diagram: `<svg viewBox="0 0 220 100" width="220"><path d="M20,50 L50,50 L70,25 L110,25 L130,50 L170,50 L190,75 L210,75" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="50" r="8" fill="#38bdf8"/><circle cx="210" cy="75" r="8" fill="#38bdf8"/></svg>`
       },
 
-      // ===== ELECTRONIC =====
+      // MECHANICAL without diagram yet
+      { id: 2, category: "mechanical", en: { term: "Stress", definition: "The internal force per unit area within a material that resists external forces applied to it." }, es: { term: "Esfuerzo (Stress)", definition: "La fuerza interna por unidad de área dentro de un material que resiste las fuerzas externas aplicadas sobre él." } },
+      { id: 4, category: "mechanical", en: { term: "Strain", definition: "The deformation or displacement of material that results from an applied stress. It is a dimensionless measure of deformation." }, es: { term: "Deformación (Strain)", definition: "La deformación o desplazamiento de un material que resulta de un esfuerzo aplicado. Es una medida adimensional de la deformación." } },
+      { id: 5, category: "mechanical", en: { term: "Young's Modulus", definition: "A measure of the stiffness of a solid material. It defines the relationship between stress and strain in the linear elastic region." }, es: { term: "Módulo de Young", definition: "Medida de la rigidez de un material sólido. Define la relación entre esfuerzo y deformación en la región elástica lineal." } },
+      { id: 6, category: "mechanical", en: { term: "Shear Force", definition: "A force that acts parallel to a surface or cross-section of a structural element, tending to cause sliding failure." }, es: { term: "Fuerza Cortante", definition: "Fuerza que actúa paralela a una superficie o sección transversal de un elemento estructural, tendiendo a causar falla por deslizamiento." } },
+      { id: 7, category: "mechanical", en: { term: "Bending Moment", definition: "The reaction induced in a structural element when an external force or moment is applied, causing the element to bend." }, es: { term: "Momento Flector", definition: "La reacción inducida en un elemento estructural cuando se aplica una fuerza o momento externo, causando que el elemento se doble." } },
+      { id: 8, category: "mechanical", en: { term: "Fatigue", definition: "The weakening of a material caused by repeatedly applied loads. It is the progressive and localized structural damage." }, es: { term: "Fatiga", definition: "El debilitamiento de un material causado por cargas aplicadas repetidamente. Es el daño estructural progresivo y localizado." } },
+      { id: 9, category: "mechanical", en: { term: "Hardness", definition: "A measure of a material's resistance to localized plastic deformation such as indentation or scratching." }, es: { term: "Dureza", definition: "Medida de la resistencia de un material a la deformación plástica localizada, como la indentación o el rayado." } },
+      { id: 10, category: "mechanical", en: { term: "Elasticity", definition: "The ability of a material to return to its original shape after the removal of a load that caused deformation." }, es: { term: "Elasticidad", definition: "La capacidad de un material de volver a su forma original después de la eliminación de una carga que causó deformación." } },
+      { id: 11, category: "mechanical", en: { term: "Plasticity", definition: "The ability of a material to undergo permanent deformation without breaking when subjected to stress beyond the elastic limit." }, es: { term: "Plasticidad", definition: "La capacidad de un material de sufrir deformación permanente sin romperse cuando se somete a un esfuerzo más allá del límite elástico." } },
+      { id: 14, category: "mechanical", en: { term: "Coupling", definition: "A device used to connect two shafts together at their ends for the purpose of transmitting power." }, es: { term: "Acoplamiento", definition: "Dispositivo usado para conectar dos ejes por sus extremos con el propósito de transmitir potencia." } },
+      { id: 15, category: "mechanical", en: { term: "Flywheel", definition: "A mechanical device specifically designed to store rotational energy (kinetic energy)." }, es: { term: "Volante de Inercia", definition: "Dispositivo mecánico diseñado específicamente para almacenar energía rotacional (energía cinética)." } },
+      { id: 16, category: "mechanical", en: { term: "Cam", definition: "A rotating or sliding piece in a mechanical linkage used to transform rotary motion into linear motion or vice versa." }, es: { term: "Leva", definition: "Pieza rotativa o deslizante en un mecanismo usada para transformar movimiento rotativo en lineal o viceversa." } },
+      { id: 19, category: "mechanical", en: { term: "Viscosity", definition: "A measure of a fluid's resistance to flow. It describes the internal friction of a moving fluid." }, es: { term: "Viscosidad", definition: "Medida de la resistencia de un fluido al flujo. Describe la fricción interna de un fluido en movimiento." } },
+      { id: 20, category: "mechanical", en: { term: "Reynolds Number", definition: "A dimensionless number used to predict flow patterns in different fluid flow situations (laminar or turbulent)." }, es: { term: "Número de Reynolds", definition: "Número adimensional usado para predecir patrones de flujo en diferentes situaciones de flujo de fluidos (laminar o turbulento)." } },
+      { id: 21, category: "mechanical", en: { term: "Bernoulli's Principle", definition: "States that an increase in the speed of a fluid occurs simultaneously with a decrease in pressure or potential energy." }, es: { term: "Principio de Bernoulli", definition: "Establece que un aumento en la velocidad de un fluido ocurre simultáneamente con una disminución de la presión o energía potencial." } },
+      { id: 22, category: "mechanical", en: { term: "Heat Treatment", definition: "A group of industrial and metalworking processes used to alter the physical and sometimes chemical properties of a material." }, es: { term: "Tratamiento Térmico", definition: "Grupo de procesos industriales y de metalurgia usados para alterar las propiedades físicas y a veces químicas de un material." } },
+      { id: 23, category: "mechanical", en: { term: "Annealing", definition: "A heat treatment process that alters the microstructure of a material to increase ductility and reduce hardness." }, es: { term: "Recocido", definition: "Proceso de tratamiento térmico que altera la microestructura de un material para aumentar la ductilidad y reducir la dureza." } },
+      { id: 24, category: "mechanical", en: { term: "Quenching", definition: "The rapid cooling of a workpiece to obtain certain material properties, typically hardness." }, es: { term: "Temple (Quenching)", definition: "El enfriamiento rápido de una pieza de trabajo para obtener ciertas propiedades del material, típicamente dureza." } },
+      { id: 25, category: "mechanical", en: { term: "Factor of Safety", definition: "A design factor that provides a margin against failure. It is the ratio of the maximum load a structure can support to the actual load." }, es: { term: "Factor de Seguridad", definition: "Factor de diseño que proporciona un margen contra la falla. Es la relación entre la carga máxima que una estructura puede soportar y la carga real." } },
+
+      // ELECTRONIC with diagrams
       {
-        id: 26,
-        category: "electronic",
+        id: 26, category: "electronic",
         en: { term: "Resistor", definition: "A passive two-terminal electrical component that implements electrical resistance as a circuit element." },
-        es: { term: "Resistencia (Resistor)", definition: "Componente eléctrico pasivo de dos terminales que implementa resistencia eléctrica como elemento de un circuito." }
+        es: { term: "Resistencia (Resistor)", definition: "Componente eléctrico pasivo de dos terminales que implementa resistencia eléctrica como elemento de un circuito." },
+        diagram: `<svg viewBox="0 0 200 60" width="200"><line x1="10" y1="30" x2="50" y2="30" stroke="#38bdf8" stroke-width="4"/><path d="M50,30 L60,10 L80,50 L100,10 L120,50 L140,10 L150,30" fill="none" stroke="#38bdf8" stroke-width="4"/><line x1="150" y1="30" x2="190" y2="30" stroke="#38bdf8" stroke-width="4"/></svg>`
       },
       {
-        id: 27,
-        category: "electronic",
+        id: 27, category: "electronic",
         en: { term: "Capacitor", definition: "A device that stores electrical energy in an electric field. It is a passive electronic component with two terminals." },
-        es: { term: "Condensador (Capacitor)", definition: "Dispositivo que almacena energía eléctrica en un campo eléctrico. Es un componente electrónico pasivo con dos terminales." }
+        es: { term: "Condensador (Capacitor)", definition: "Dispositivo que almacena energía eléctrica en un campo eléctrico. Es un componente electrónico pasivo con dos terminales." },
+        diagram: `<svg viewBox="0 0 160 80" width="160"><line x1="10" y1="40" x2="60" y2="40" stroke="#38bdf8" stroke-width="4"/><line x1="70" y1="15" x2="70" y2="65" stroke="#38bdf8" stroke-width="6"/><line x1="90" y1="15" x2="90" y2="65" stroke="#38bdf8" stroke-width="6"/><line x1="100" y1="40" x2="150" y2="40" stroke="#38bdf8" stroke-width="4"/></svg>`
       },
       {
-        id: 28,
-        category: "electronic",
+        id: 28, category: "electronic",
         en: { term: "Diode", definition: "A semiconductor device that allows current to flow in one direction only. It has low resistance in one direction and high resistance in the other." },
-        es: { term: "Diodo", definition: "Dispositivo semiconductor que permite el flujo de corriente en una sola dirección. Tiene baja resistencia en una dirección y alta en la otra." }
+        es: { term: "Diodo", definition: "Dispositivo semiconductor que permite el flujo de corriente en una sola dirección. Tiene baja resistencia en una dirección y alta en la otra." },
+        diagram: `<svg viewBox="0 0 180 80" width="180"><line x1="10" y1="40" x2="60" y2="40" stroke="#38bdf8" stroke-width="4"/><polygon points="60,15 60,65 110,40" fill="#38bdf8"/><line x1="110" y1="15" x2="110" y2="65" stroke="#38bdf8" stroke-width="5"/><line x1="110" y1="40" x2="170" y2="40" stroke="#38bdf8" stroke-width="4"/></svg>`
       },
       {
-        id: 29,
-        category: "electronic",
+        id: 29, category: "electronic",
         en: { term: "Transistor", definition: "A semiconductor device used to amplify or switch electronic signals and electrical power. It is a fundamental building block of modern electronics." },
-        es: { term: "Transistor", definition: "Dispositivo semiconductor usado para amplificar o conmutar señales electrónicas y potencia eléctrica. Es un bloque fundamental de la electrónica moderna." }
+        es: { term: "Transistor", definition: "Dispositivo semiconductor usado para amplificar o conmutar señales electrónicas y potencia eléctrica. Es un bloque fundamental de la electrónica moderna." },
+        diagram: `<svg viewBox="0 0 160 140" width="150"><line x1="30" y1="20" x2="30" y2="120" stroke="#38bdf8" stroke-width="5"/><line x1="30" y1="40" x2="90" y2="20" stroke="#38bdf8" stroke-width="4"/><line x1="30" y1="100" x2="90" y2="120" stroke="#38bdf8" stroke-width="4"/><line x1="90" y1="20" x2="90" y2="120" stroke="#38bdf8" stroke-width="5"/><circle cx="30" cy="70" r="4" fill="#38bdf8"/></svg>`
       },
       {
-        id: 30,
-        category: "electronic",
+        id: 30, category: "electronic",
         en: { term: "Inductor", definition: "A passive two-terminal electrical component that stores energy in a magnetic field when electric current flows through it." },
-        es: { term: "Inductor (Bobina)", definition: "Componente eléctrico pasivo de dos terminales que almacena energía en un campo magnético cuando fluye corriente eléctrica a través de él." }
+        es: { term: "Inductor (Bobina)", definition: "Componente eléctrico pasivo de dos terminales que almacena energía en un campo magnético cuando fluye corriente eléctrica a través de él." },
+        diagram: `<svg viewBox="0 0 200 80" width="200"><line x1="10" y1="40" x2="40" y2="40" stroke="#38bdf8" stroke-width="4"/><path d="M40,40 C50,15 70,15 80,40 C90,65 110,65 120,40 C130,15 150,15 160,40" fill="none" stroke="#38bdf8" stroke-width="4"/><line x1="160" y1="40" x2="190" y2="40" stroke="#38bdf8" stroke-width="4"/></svg>`
       },
       {
-        id: 31,
-        category: "electronic",
-        en: { term: "Ohm's Law", definition: "States that the current through a conductor between two points is directly proportional to the voltage across the two points." },
-        es: { term: "Ley de Ohm", definition: "Establece que la corriente a través de un conductor entre dos puntos es directamente proporcional al voltaje entre esos dos puntos." }
-      },
-      {
-        id: 32,
-        category: "electronic",
-        en: { term: "Kirchhoff's Current Law", definition: "States that the total current entering a junction or node is equal to the total current leaving the same junction." },
-        es: { term: "Ley de Corrientes de Kirchhoff", definition: "Establece que la corriente total que entra a una unión o nodo es igual a la corriente total que sale del mismo nodo." }
-      },
-      {
-        id: 33,
-        category: "electronic",
-        en: { term: "Kirchhoff's Voltage Law", definition: "States that the sum of all voltages around any closed loop in a circuit must equal zero." },
-        es: { term: "Ley de Voltajes de Kirchhoff", definition: "Establece que la suma de todos los voltajes alrededor de cualquier lazo cerrado en un circuito debe ser igual a cero." }
-      },
-      {
-        id: 34,
-        category: "electronic",
-        en: { term: "Impedance", definition: "The measure of the opposition that a circuit presents to a current when a voltage is applied. It extends the concept of resistance to AC circuits." },
-        es: { term: "Impedancia", definition: "Medida de la oposición que un circuito presenta a una corriente cuando se aplica un voltaje. Extiende el concepto de resistencia a circuitos de CA." }
-      },
-      {
-        id: 35,
-        category: "electronic",
-        en: { term: "Reactance", definition: "The opposition of a circuit element to a change in current or voltage, due to that element's inductance or capacitance." },
-        es: { term: "Reactancia", definition: "La oposición de un elemento de circuito a un cambio en corriente o voltaje, debido a la inductancia o capacitancia de ese elemento." }
-      },
-      {
-        id: 36,
-        category: "electronic",
-        en: { term: "Operational Amplifier (Op-Amp)", definition: "A high-gain electronic voltage amplifier with a differential input and, usually, a single-ended output." },
-        es: { term: "Amplificador Operacional (Op-Amp)", definition: "Amplificador de voltaje electrónico de alta ganancia con entrada diferencial y, generalmente, salida de un solo extremo." }
-      },
-      {
-        id: 37,
-        category: "electronic",
-        en: { term: "Logic Gate", definition: "An idealized or physical device implementing a Boolean function. It performs a logical operation on one or more binary inputs." },
-        es: { term: "Puerta Lógica", definition: "Dispositivo idealizado o físico que implementa una función booleana. Realiza una operación lógica sobre una o más entradas binarias." }
-      },
-      {
-        id: 38,
-        category: "electronic",
-        en: { term: "Microcontroller", definition: "A small computer on a single integrated circuit containing a processor core, memory, and programmable input/output peripherals." },
-        es: { term: "Microcontrolador", definition: "Pequeña computadora en un solo circuito integrado que contiene un núcleo de procesador, memoria y periféricos de entrada/salida programables." }
-      },
-      {
-        id: 39,
-        category: "electronic",
-        en: { term: "PCB (Printed Circuit Board)", definition: "A board that mechanically supports and electrically connects electronic components using conductive tracks." },
-        es: { term: "PCB (Placa de Circuito Impreso)", definition: "Placa que soporta mecánicamente y conecta eléctricamente componentes electrónicos usando pistas conductoras." }
-      },
-      {
-        id: 40,
-        category: "electronic",
-        en: { term: "PWM (Pulse Width Modulation)", definition: "A method of reducing the average power delivered by an electrical signal by effectively chopping it up into discrete parts." },
-        es: { term: "PWM (Modulación por Ancho de Pulso)", definition: "Método de reducir la potencia media entregada por una señal eléctrica dividiéndola efectivamente en partes discretas." }
-      },
-      {
-        id: 41,
-        category: "electronic",
-        en: { term: "ADC (Analog-to-Digital Converter)", definition: "A system that converts an analog signal into a digital signal by sampling and quantization." },
-        es: { term: "ADC (Convertidor Analógico-Digital)", definition: "Sistema que convierte una señal analógica en una señal digital mediante muestreo y cuantización." }
-      },
-      {
-        id: 42,
-        category: "electronic",
-        en: { term: "DAC (Digital-to-Analog Converter)", definition: "A system that converts a digital signal into an analog signal." },
-        es: { term: "DAC (Convertidor Digital-Analógico)", definition: "Sistema que convierte una señal digital en una señal analógica." }
-      },
-      {
-        id: 43,
-        category: "electronic",
-        en: { term: "Oscillator", definition: "An electronic circuit that produces a periodic, oscillating electronic signal, often a sine wave or square wave." },
-        es: { term: "Oscilador", definition: "Circuito electrónico que produce una señal electrónica periódica y oscilante, a menudo una onda senoidal o cuadrada." }
-      },
-      {
-        id: 44,
-        category: "electronic",
-        en: { term: "Filter (Electronic)", definition: "A circuit that removes unwanted frequency components from a signal or enhances wanted ones." },
-        es: { term: "Filtro (Electrónico)", definition: "Circuito que elimina componentes de frecuencia no deseados de una señal o realza los deseados." }
-      },
-      {
-        id: 45,
-        category: "electronic",
+        id: 45, category: "electronic",
         en: { term: "Zener Diode", definition: "A special type of diode designed to reliably allow current to flow backwards when a certain reverse voltage is reached." },
-        es: { term: "Diodo Zener", definition: "Tipo especial de diodo diseñado para permitir de forma fiable el flujo de corriente en sentido inverso cuando se alcanza un cierto voltaje inverso." }
+        es: { term: "Diodo Zener", definition: "Tipo especial de diodo diseñado para permitir de forma fiable el flujo de corriente en sentido inverso cuando se alcanza un cierto voltaje inverso." },
+        diagram: `<svg viewBox="0 0 180 80" width="180"><line x1="10" y1="40" x2="60" y2="40" stroke="#38bdf8" stroke-width="4"/><polygon points="60,15 60,65 110,40" fill="#38bdf8"/><line x1="110" y1="15" x2="110" y2="65" stroke="#38bdf8" stroke-width="5"/><line x1="105" y1="20" x2="115" y2="10" stroke="#38bdf8" stroke-width="3"/><line x1="105" y1="60" x2="115" y2="70" stroke="#38bdf8" stroke-width="3"/><line x1="110" y1="40" x2="170" y2="40" stroke="#38bdf8" stroke-width="4"/></svg>`
       },
       {
-        id: 46,
-        category: "electronic",
-        en: { term: "MOSFET", definition: "A type of field-effect transistor widely used for switching and amplifying electronic signals. It is voltage-controlled." },
-        es: { term: "MOSFET", definition: "Tipo de transistor de efecto de campo ampliamente usado para conmutar y amplificar señales electrónicas. Es controlado por voltaje." }
-      },
-      {
-        id: 47,
-        category: "electronic",
-        en: { term: "Relay", definition: "An electrically operated switch. It uses an electromagnet to mechanically operate a switching mechanism." },
-        es: { term: "Relé", definition: "Interruptor operado eléctricamente. Usa un electroimán para operar mecánicamente un mecanismo de conmutación." }
-      },
-      {
-        id: 48,
-        category: "electronic",
+        id: 48, category: "electronic",
         en: { term: "Transformer", definition: "A passive electrical device that transfers electrical energy from one circuit to another through electromagnetic induction." },
-        es: { term: "Transformador", definition: "Dispositivo eléctrico pasivo que transfiere energía eléctrica de un circuito a otro mediante inducción electromagnética." }
+        es: { term: "Transformador", definition: "Dispositivo eléctrico pasivo que transfiere energía eléctrica de un circuito a otro mediante inducción electromagnética." },
+        diagram: `<svg viewBox="0 0 200 120" width="200"><line x1="20" y1="30" x2="20" y2="90" stroke="#38bdf8" stroke-width="4"/><path d="M40,30 C55,30 55,50 40,50 C55,50 55,70 40,70 C55,70 55,90 40,90" fill="none" stroke="#38bdf8" stroke-width="4"/><line x1="100" y1="20" x2="100" y2="100" stroke="#38bdf8" stroke-width="6"/><path d="M130,30 C145,30 145,50 130,50 C145,50 145,70 130,70 C145,70 145,90 130,90" fill="none" stroke="#38bdf8" stroke-width="4"/><line x1="160" y1="30" x2="160" y2="90" stroke="#38bdf8" stroke-width="4"/></svg>`
       },
-      {
-        id: 49,
-        category: "electronic",
-        en: { term: "Frequency", definition: "The number of occurrences of a repeating event per unit of time. In electronics it is measured in Hertz (Hz)." },
-        es: { term: "Frecuencia", definition: "El número de ocurrencias de un evento repetitivo por unidad de tiempo. En electrónica se mide en Hertz (Hz)." }
-      },
-      {
-        id: 50,
-        category: "electronic",
-        en: { term: "Ground (Electrical)", definition: "The reference point in an electrical circuit from which voltages are measured, or a common return path for current." },
-        es: { term: "Tierra (Eléctrica)", definition: "El punto de referencia en un circuito eléctrico desde el cual se miden los voltajes, o un camino de retorno común para la corriente." }
-      }
+
+      // Other electronic terms (placeholder for now)
+      { id: 31, category: "electronic", en: { term: "Ohm's Law", definition: "States that the current through a conductor between two points is directly proportional to the voltage across the two points." }, es: { term: "Ley de Ohm", definition: "Establece que la corriente a través de un conductor entre dos puntos es directamente proporcional al voltaje entre esos dos puntos." } },
+      { id: 32, category: "electronic", en: { term: "Kirchhoff's Current Law", definition: "States that the total current entering a junction or node is equal to the total current leaving the same junction." }, es: { term: "Ley de Corrientes de Kirchhoff", definition: "Establece que la corriente total que entra a una unión o nodo es igual a la corriente total que sale del mismo nodo." } },
+      { id: 33, category: "electronic", en: { term: "Kirchhoff's Voltage Law", definition: "States that the sum of all voltages around any closed loop in a circuit must equal zero." }, es: { term: "Ley de Voltajes de Kirchhoff", definition: "Establece que la suma de todos los voltajes alrededor de cualquier lazo cerrado en un circuito debe ser igual a cero." } },
+      { id: 34, category: "electronic", en: { term: "Impedance", definition: "The measure of the opposition that a circuit presents to a current when a voltage is applied. It extends the concept of resistance to AC circuits." }, es: { term: "Impedancia", definition: "Medida de la oposición que un circuito presenta a una corriente cuando se aplica un voltaje. Extiende el concepto de resistencia a circuitos de CA." } },
+      { id: 35, category: "electronic", en: { term: "Reactance", definition: "The opposition of a circuit element to a change in current or voltage, due to that element's inductance or capacitance." }, es: { term: "Reactancia", definition: "La oposición de un elemento de circuito a un cambio en corriente o voltaje, debido a la inductancia o capacitancia de ese elemento." } },
+      { id: 36, category: "electronic", en: { term: "Operational Amplifier (Op-Amp)", definition: "A high-gain electronic voltage amplifier with a differential input and, usually, a single-ended output." }, es: { term: "Amplificador Operacional (Op-Amp)", definition: "Amplificador de voltaje electrónico de alta ganancia con entrada diferencial y, generalmente, salida de un solo extremo." } },
+      { id: 37, category: "electronic", en: { term: "Logic Gate", definition: "An idealized or physical device implementing a Boolean function. It performs a logical operation on one or more binary inputs." }, es: { term: "Puerta Lógica", definition: "Dispositivo idealizado o físico que implementa una función booleana. Realiza una operación lógica sobre una o más entradas binarias." } },
+      { id: 38, category: "electronic", en: { term: "Microcontroller", definition: "A small computer on a single integrated circuit containing a processor core, memory, and programmable input/output peripherals." }, es: { term: "Microcontrolador", definition: "Pequeña computadora en un solo circuito integrado que contiene un núcleo de procesador, memoria y periféricos de entrada/salida programables." } },
+      { id: 39, category: "electronic", en: { term: "PCB (Printed Circuit Board)", definition: "A board that mechanically supports and electrically connects electronic components using conductive tracks." }, es: { term: "PCB (Placa de Circuito Impreso)", definition: "Placa que soporta mecánicamente y conecta eléctricamente componentes electrónicos usando pistas conductoras." } },
+      { id: 40, category: "electronic", en: { term: "PWM (Pulse Width Modulation)", definition: "A method of reducing the average power delivered by an electrical signal by effectively chopping it up into discrete parts." }, es: { term: "PWM (Modulación por Ancho de Pulso)", definition: "Método de reducir la potencia media entregada por una señal eléctrica dividiéndola efectivamente en partes discretas." } },
+      { id: 41, category: "electronic", en: { term: "ADC (Analog-to-Digital Converter)", definition: "A system that converts an analog signal into a digital signal by sampling and quantization." }, es: { term: "ADC (Convertidor Analógico-Digital)", definition: "Sistema que convierte una señal analógica en una señal digital mediante muestreo y cuantización." } },
+      { id: 42, category: "electronic", en: { term: "DAC (Digital-to-Analog Converter)", definition: "A system that converts a digital signal into an analog signal." }, es: { term: "DAC (Convertidor Digital-Analógico)", definition: "Sistema que convierte una señal digital en una señal analógica." } },
+      { id: 43, category: "electronic", en: { term: "Oscillator", definition: "An electronic circuit that produces a periodic, oscillating electronic signal, often a sine wave or square wave." }, es: { term: "Oscilador", definition: "Circuito electrónico que produce una señal electrónica periódica y oscilante, a menudo una onda senoidal o cuadrada." } },
+      { id: 44, category: "electronic", en: { term: "Filter (Electronic)", definition: "A circuit that removes unwanted frequency components from a signal or enhances wanted ones." }, es: { term: "Filtro (Electrónico)", definition: "Circuito que elimina componentes de frecuencia no deseados de una señal o realza los deseados." } },
+      { id: 46, category: "electronic", en: { term: "MOSFET", definition: "A type of field-effect transistor widely used for switching and amplifying electronic signals. It is voltage-controlled." }, es: { term: "MOSFET", definition: "Tipo de transistor de efecto de campo ampliamente usado para conmutar y amplificar señales electrónicas. Es controlado por voltaje." } },
+      { id: 47, category: "electronic", en: { term: "Relay", definition: "An electrically operated switch. It uses an electromagnet to mechanically operate a switching mechanism." }, es: { term: "Relé", definition: "Interruptor operado eléctricamente. Usa un electroimán para operar mecánicamente un mecanismo de conmutación." } },
+      { id: 49, category: "electronic", en: { term: "Frequency", definition: "The number of occurrences of a repeating event per unit of time. In electronics it is measured in Hertz (Hz)." }, es: { term: "Frecuencia", definition: "El número de ocurrencias de un evento repetitivo por unidad de tiempo. En electrónica se mide en Hertz (Hz)." } },
+      { id: 50, category: "electronic", en: { term: "Ground (Electrical)", definition: "The reference point in an electrical circuit from which voltages are measured, or a common return path for current." }, es: { term: "Tierra (Eléctrica)", definition: "El punto de referencia en un circuito eléctrico desde el cual se miden los voltajes, o un camino de retorno común para la corriente." } }
     ];
 
-    // ===== FUNCTIONS =====
+    // ===================== FUNCTIONS =====================
     function setLanguage(lang) {
       currentLang = lang;
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.lang === lang);
       });
-
       document.getElementById("subtitle").textContent = translations[lang].subtitle;
       document.getElementById("search").placeholder = translations[lang].searchPlaceholder;
-      
       const categorySelect = document.getElementById("category");
       categorySelect.options[0].text = translations[lang].allCategories;
       categorySelect.options[1].text = translations[lang].mechanical;
       categorySelect.options[2].text = translations[lang].electronic;
-
-      document.getElementById("modal-diagram").textContent = translations[lang].diagram;
-
       renderTerms();
     }
 
@@ -660,21 +451,17 @@
         const matchCategory = category === "all" || t.category === category;
         const termText = t[currentLang].term.toLowerCase();
         const defText = t[currentLang].definition.toLowerCase();
-        const matchSearch = !search || termText.includes(search) || defText.includes(search);
-        return matchCategory && matchSearch;
+        return matchCategory && (!search || termText.includes(search) || defText.includes(search));
       });
 
-      const resultsDiv = document.getElementById("results");
-      const statsDiv = document.getElementById("stats");
-
-      statsDiv.textContent = `${translations[currentLang].showing} ${filtered.length} term${filtered.length !== 1 ? "s" : ""}`;
+      document.getElementById("stats").textContent = `${translations[currentLang].showing} ${filtered.length} term${filtered.length !== 1 ? "s" : ""}`;
 
       if (filtered.length === 0) {
-        resultsDiv.innerHTML = `<div class="no-results">${translations[currentLang].noResults}</div>`;
+        document.getElementById("results").innerHTML = `<div class="no-results">${translations[currentLang].noResults}</div>`;
         return;
       }
 
-      resultsDiv.innerHTML = filtered.map(t => `
+      document.getElementById("results").innerHTML = filtered.map(t => `
         <div class="term-card" onclick="openModal(${t.id})">
           <div class="term-title">${t[currentLang].term}</div>
           <div class="term-category">${t.category === "mechanical" ? translations[currentLang].mechanical : translations[currentLang].electronic}</div>
@@ -692,7 +479,13 @@
         ? translations[currentLang].mechanical 
         : translations[currentLang].electronic;
       document.getElementById("modal-definition").textContent = term[currentLang].definition;
-      document.getElementById("modal-diagram").textContent = translations[currentLang].diagram;
+
+      const diagramBox = document.getElementById("modal-diagram");
+      if (term.diagram) {
+        diagramBox.innerHTML = term.diagram;
+      } else {
+        diagramBox.innerHTML = `<div class="diagram-placeholder">${translations[currentLang].diagramSoon}</div>`;
+      }
 
       document.getElementById("modal").classList.add("active");
     }
@@ -701,22 +494,16 @@
       document.getElementById("modal").classList.remove("active");
     }
 
-    // ===== EVENT LISTENERS =====
     document.getElementById("search").addEventListener("input", renderTerms);
     document.getElementById("category").addEventListener("change", renderTerms);
-
     document.querySelectorAll(".lang-btn").forEach(btn => {
       btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
     });
-
     document.getElementById("close-modal").addEventListener("click", closeModal);
-
-    // Close modal when clicking outside
     document.getElementById("modal").addEventListener("click", (e) => {
       if (e.target.id === "modal") closeModal();
     });
 
-    // Initial render
     setLanguage("en");
   </script>
 </body>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Engineering Bible</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #e2e8f0;
+      --accent: #38bdf8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: #94a3b8;
+      font-size: 0.95rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    input[type="search"] {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    select, button {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .stats {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 16px;
+    }
+
+    .term-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .term-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .term-category {
+      display: inline-block;
+      font-size: 0.75rem;
+      background: #334155;
+      color: #94a3b8;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .term-definition {
+      margin-bottom: 8px;
+    }
+
+    .term-definition.secondary {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 40px 20px;
+      color: #94a3b8;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: #64748b;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>The Engineering Bible</h1>
+    <p class="subtitle" id="subtitle">Mechanical & Electronic Terms</p>
+  </header>
+
+  <div class="controls">
+    <input type="search" id="search" placeholder="Search terms..." />
+    
+    <select id="category">
+      <option value="all">All categories</option>
+      <option value="mechanical">Mechanical</option>
+      <option value="electronic">Electronic</option>
+    </select>
+
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="es">ES</button>
+    </div>
+  </div>
+
+  <div class="stats" id="stats">Loading terms...</div>
+
+  <div id="results"></div>
+
+  <footer>
+    The Engineering Bible — Free engineering dictionary
+  </footer>
+
+  <script>
+    // ===== LANGUAGE =====
+    let currentLang = "en";
+
+    const translations = {
+      en: {
+        subtitle: "Mechanical & Electronic Terms",
+        searchPlaceholder: "Search terms...",
+        allCategories: "All categories",
+        mechanical: "Mechanical",
+        electronic: "Electronic",
+        noResults: "No terms found",
+        showing: "Showing"
+      },
+      es: {
+        subtitle: "Términos de Mecánica y Electrónica",
+        searchPlaceholder: "Buscar términos...",
+        allCategories: "Todas las categorías",
+        mechanical: "Mecánica",
+        electronic: "Electrónica",
+        noResults: "No se encontraron términos",
+        showing: "Mostrando"
+      }
+    };
+
+    // ===== EXAMPLE TERMS (we will add many more later) =====
+    const terms = [
+      {
+        id: 1,
+        category: "mechanical",
+        en: {
+          term: "Torque",
+          definition: "A measure of the force that can cause an object to rotate about an axis. It is the rotational equivalent of linear force."
+        },
+        es: {
+          term: "Par (Torque)",
+          definition: "Medida de la fuerza que puede causar que un objeto rote alrededor de un eje. Es el equivalente rotacional de la fuerza lineal."
+        }
+      },
+      {
+        id: 2,
+        category: "mechanical",
+        en: {
+          term: "Stress",
+          definition: "The internal force per unit area within a material that resists external forces applied to it."
+        },
+        es: {
+          term: "Esfuerzo (Stress)",
+          definition: "La fuerza interna por unidad de área dentro de un material que resiste las fuerzas externas aplicadas sobre él."
+        }
+      },
+      {
+        id: 3,
+        category: "electronic",
+        en: {
+          term: "Resistor",
+          definition: "A passive two-terminal electrical component that implements electrical resistance as a circuit element."
+        },
+        es: {
+          term: "Resistencia (Resistor)",
+          definition: "Componente eléctrico pasivo de dos terminales que implementa resistencia eléctrica como elemento de un circuito."
+        }
+      },
+      {
+        id: 4,
+        category: "electronic",
+        en: {
+          term: "Capacitor",
+          definition: "A device that stores electrical energy in an electric field. It is a passive electronic component with two terminals."
+        },
+        es: {
+          term: "Condensador (Capacitor)",
+          definition: "Dispositivo que almacena energía eléctrica en un campo eléctrico. Es un componente electrónico pasivo con dos terminales."
+        }
+      },
+      {
+        id: 5,
+        category: "mechanical",
+        en: {
+          term: "Bearing",
+          definition: "A machine element that constrains relative motion to only the desired motion and reduces friction between moving parts."
+        },
+        es: {
+          term: "Rodamiento (Bearing)",
+          definition: "Elemento de máquina que restringe el movimiento relativo solo al movimiento deseado y reduce la fricción entre partes móviles."
+        }
+      },
+      {
+        id: 6,
+        category: "electronic",
+        en: {
+          term: "Diode",
+          definition: "A semiconductor device that allows current to flow in one direction only. It has low resistance in one direction and high resistance in the other."
+        },
+        es: {
+          term: "Diodo",
+          definition: "Dispositivo semiconductor que permite el flujo de corriente en una sola dirección. Tiene baja resistencia en una dirección y alta en la otra."
+        }
+      }
+    ];
+
+    // ===== FUNCTIONS =====
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      document.getElementById("subtitle").textContent = translations[lang].subtitle;
+      document.getElementById("search").placeholder = translations[lang].searchPlaceholder;
+      
+      const categorySelect = document.getElementById("category");
+      categorySelect.options[0].text = translations[lang].allCategories;
+      categorySelect.options[1].text = translations[lang].mechanical;
+      categorySelect.options[2].text = translations[lang].electronic;
+
+      renderTerms();
+    }
+
+    function renderTerms() {
+      const search = document.getElementById("search").value.toLowerCase().trim();
+      const category = document.getElementById("category").value;
+
+      let filtered = terms.filter(t => {
+        const matchCategory = category === "all" || t.category === category;
+        const termText = t[currentLang].term.toLowerCase();
+        const defText = t[currentLang].definition.toLowerCase();
+        const matchSearch = !search || termText.includes(search) || defText.includes(search);
+        return matchCategory && matchSearch;
+      });
+
+      const resultsDiv = document.getElementById("results");
+      const statsDiv = document.getElementById("stats");
+
+      statsDiv.textContent = `${translations[currentLang].showing} ${filtered.length} term${filtered.length !== 1 ? "s" : ""}`;
+
+      if (filtered.length === 0) {
+        resultsDiv.innerHTML = `<div class="no-results">${translations[currentLang].noResults}</div>`;
+        return;
+      }
+
+      resultsDiv.innerHTML = filtered.map(t => `
+        <div class="term-card">
+          <div class="term-title">${t[currentLang].term}</div>
+          <div class="term-category">${t.category === "mechanical" ? translations[currentLang].mechanical : translations[currentLang].electronic}</div>
+          <div class="term-definition">${t[currentLang].definition}</div>
+        </div>
+      `).join("");
+    }
+
+    // ===== EVENT LISTENERS =====
+    document.getElementById("search").addEventListener("input", renderTerms);
+    document.getElementById("category").addEventListener("change", renderTerms);
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    // Initial render
+    setLanguage("en");
+  </script>
+</body>
+</html>
